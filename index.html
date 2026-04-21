@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My interactive post</title>
+  <style>
+    html, body { margin: 0; padding: 0; font-family: system-ui, sans-serif; color: #f4f4f5; background: #0b0b0f; }
+    main { padding: 2rem; max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <h1>Hello from a bundle.</h1>
+    <p>Edit this file, ship a zip, upload it.</p>
+  </main>
+  <script>
+    // inline-auto resize reporter — emits to parent whenever body height changes.
+    // Copy this snippet verbatim; the host listener validates `type`, `v`, and integer height.
+    (function reportHeight() {
+      if (window.top === window.self) return;
+      var last = -1;
+      function send() {
+        var h = document.documentElement.scrollHeight;
+        if (h === last) return;
+        last = h;
+        window.parent.postMessage({ type: 'banodoco:resize', v: 1, height: h }, '*');
+      }
+      new ResizeObserver(send).observe(document.documentElement);
+      window.addEventListener('load', send);
+    })();
+  </script>
+</body>
+</html>
